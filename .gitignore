@@ -1,3 +1,4 @@
 bench/*.json
-# Images stay local, not in the repository
-assets/
+# Only the banner is in the repository, the other images stay local
+assets/*
+!assets/banner.png
