@@ -1,0 +1,3 @@
+bench/*.json
+# Images stay local, not in the repository
+assets/
