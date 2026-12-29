@@ -233,6 +233,48 @@ Copy-Item -Recurse -Force simpleman\skills\simpleman "$HOME\.agents\skills\"
 
 65 个任务中有 **65 个**用了 SimpleMan 后回答更短。带文字的回答 93 个里有 92 个是中文；有一次（npm 问题）用法语回答了。
 
+### 与 caveman 对比
+
+同样的 65 个任务（英文提问），各跑 2 次，使用四种指令：无指令、两个单词 “Be concise.”（回答简洁些）、[caveman](https://github.com/JuliusBrussee/caveman)（它的 `skills/caveman/SKILL.md`，版本 `2178ed64`）和 SimpleMan。共 520 次调用。
+
+| 指令 | 每个回答的 token | 省 token | 省钱 | 代码可运行 |
+|---|---|---|---|---|
+| 无 | 329 | | | 100/100 |
+| “Be concise.” | 307 | 7% | 2% | 100/100 |
+| caveman | 260 | 21% | 4% | 100/100 |
+| **SimpleMan** | **157** | **52%** | **20%** | **100/100** |
+
+各类任务省下的 token：
+
+| 任务类型 | “Be concise.” | caveman | SimpleMan |
+|---|---|---|---|
+| 问答 | 9% | 33% | 83% |
+| 写函数 | 6% | 21% | 50% |
+| 改文件 | 4% | 4% | 17% |
+
+**SimpleMan 的回答细节更少。** 差距很大一部分来自这里。caveman 精简措辞，并尽量保留所有技术信息；SimpleMan 还会舍掉它认为次要的信息。例如 “What is npm?”（npm 是什么？）：
+
+**caveman**（179 token）
+
+> npm is the default package manager for Node.js (JavaScript). It does three things:
+>
+> - **Installs libraries:** `npm install express` downloads the package and its dependencies into `node_modules`, and records it in `package.json`.
+> - **Runs project scripts:** `npm run build` or `npm test` runs commands defined in `package.json`.
+> - **Hosts the registry:** the public online store where packages are published (`npm publish`).
+>
+> It ships with Node.js, so installing Node gives you npm. Alternatives: `yarn`, `pnpm`.
+
+**SimpleMan**（36 token）
+
+> Node's package manager. Downloads and manages JavaScript libraries your project uses, like an app store for code.
+
+怎么看这些数字：
+
+- 这些任务是我们自己写的，开发 SimpleMan 时也用过，对它有利。
+- 代码检查只验证代码能不能运行，不验证解释是否完整。
+- 只测了 caveman 的说话风格，没有测它减少 AI 读取内容的工具。仅限英文和 Claude Code。
+- 这是另一轮测试，所以数字和我们的英文结果略有出入（这里省 52% token）。
+
 ### 长对话：12 条消息（英文提问）
 
 问答、代码、文件和 git 连续进行，用 `/simpleman` 启用。使用和不用各 3 次对话。
@@ -283,7 +325,7 @@ node bench/codex.js 2     # Codex
 能。它要求 AI 用你的语言回答，但偶尔会出错（见上面的说明）。
 
 **比 caveman 好吗？**
-我们没有对比过。能确定的区别是说话风格。
+它的回答更短：在[我们的对比](#与-caveman-对比)里省的 token 更多，部分原因是细节更少。如果你想用很少的字保留所有技术信息，caveman 保留得更多。
 
 **AI 会用这种口气写我的提交信息吗？**
 不会。代码、注释、提交信息、文档和邮件照常书写，除非你另有要求。

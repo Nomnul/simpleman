@@ -241,6 +241,48 @@ La réponse est plus courte avec SimpleMan sur les **65 tâches sur 65**. Selon 
 Le seul échec est sans le skill : la tâche disait « entier positif » et notre vérification essaie aussi 0.
 
 
+### Comparé à caveman
+
+Les mêmes 65 tâches, en anglais, 2 essais chacune, avec quatre consignes : aucune, les deux mots « Be concise. » (sois concis), [caveman](https://github.com/JuliusBrussee/caveman) (son `skills/caveman/SKILL.md`, version `2178ed64`) et SimpleMan. 520 appels.
+
+| Consigne | Tokens par réponse | Tokens économisés | Argent économisé | Code qui marche |
+|---|---|---|---|---|
+| Aucune | 329 | | | 100/100 |
+| « Be concise. » | 307 | 7 % | 2 % | 100/100 |
+| caveman | 260 | 21 % | 4 % | 100/100 |
+| **SimpleMan** | **157** | **52 %** | **20 %** | **100/100** |
+
+Tokens économisés par type de tâche :
+
+| Type de tâche | « Be concise. » | caveman | SimpleMan |
+|---|---|---|---|
+| Questions | 9 % | 33 % | 83 % |
+| Écrire une fonction | 6 % | 21 % | 50 % |
+| Modifier des fichiers | 4 % | 4 % | 17 % |
+
+**Les réponses de SimpleMan sont moins détaillées.** C'est une bonne partie de l'écart. caveman raccourcit les phrases et cherche à garder toutes les informations techniques ; SimpleMan laisse aussi tomber celles qu'il juge secondaires. Un exemple, « What is npm? » (c'est quoi npm ?) :
+
+**caveman** (179 tokens)
+
+> npm is the default package manager for Node.js (JavaScript). It does three things:
+>
+> - **Installs libraries:** `npm install express` downloads the package and its dependencies into `node_modules`, and records it in `package.json`.
+> - **Runs project scripts:** `npm run build` or `npm test` runs commands defined in `package.json`.
+> - **Hosts the registry:** the public online store where packages are published (`npm publish`).
+>
+> It ships with Node.js, so installing Node gives you npm. Alternatives: `yarn`, `pnpm`.
+
+**SimpleMan** (36 tokens)
+
+> Node's package manager. Downloads and manages JavaScript libraries your project uses, like an app store for code.
+
+Comment lire ces chiffres :
+
+- Ces tâches sont les nôtres et ont servi à mettre SimpleMan au point : ça l'avantage.
+- Les tests de code vérifient que le code marche, pas qu'une explication est complète.
+- Seule la façon de parler de caveman a été testée, pas ses outils qui réduisent ce que l'IA lit. En anglais et avec Claude Code uniquement.
+- C'est une autre série d'essais, d'où un léger écart avec nos chiffres en anglais (52 % de tokens ici).
+
 ### Une conversation de 12 messages (en anglais)
 
 Questions, code, fichiers et git à la suite, skill lancé avec `/simpleman`. 3 conversations avec, 3 sans.
@@ -293,7 +335,7 @@ Sur le code testé, non : en français 100 vérifications réussies sur 100, en 
 Oui. Il demande à l'IA de répondre dans ta langue. Mesuré en français, en [anglais](README.md) et en [chinois](README.zh.md).
 
 **C'est mieux que caveman ?**
-On n'a pas comparé les deux. La différence sûre, c'est le style.
+Ses réponses sont plus courtes : dans [notre comparaison](#comparé-à-caveman) il économise plus de tokens, en partie parce qu'il donne moins de détails. Si tu veux toutes les informations techniques en peu de mots, caveman en garde plus.
 
 **L'IA va écrire mes commits comme ça ?**
 Non. Code, commentaires, commits, documents et mails restent écrits normalement, sauf si tu demandes.

@@ -223,6 +223,48 @@ Unless said otherwise: Claude Sonnet 5.6 in Claude Code, questions asked in Engl
 
 The answer is shorter with SimpleMan on **65 tasks out of 65**. Depending on the task, the saving goes from 1 % to 92 %.
 
+### Compared with caveman
+
+The same 65 tasks, 2 runs each, under four instructions: none, the two words "Be concise.", [caveman](https://github.com/JuliusBrussee/caveman) (its `skills/caveman/SKILL.md`, version `2178ed64`) and SimpleMan. 520 calls.
+
+| Instruction | Tokens per answer | Tokens saved | Money saved | Working code |
+|---|---|---|---|---|
+| None | 329 | | | 100/100 |
+| "Be concise." | 307 | 7 % | 2 % | 100/100 |
+| caveman | 260 | 21 % | 4 % | 100/100 |
+| **SimpleMan** | **157** | **52 %** | **20 %** | **100/100** |
+
+Tokens saved by task type:
+
+| Task type | "Be concise." | caveman | SimpleMan |
+|---|---|---|---|
+| Questions | 9 % | 33 % | 83 % |
+| Write a function | 6 % | 21 % | 50 % |
+| Edit files | 4 % | 4 % | 17 % |
+
+**SimpleMan's answers are less detailed.** That is a large part of the gap. caveman trims the wording and tries to keep every technical fact; SimpleMan also drops facts it judges secondary. One example, "What is npm?":
+
+**caveman** (179 tokens)
+
+> npm is the default package manager for Node.js (JavaScript). It does three things:
+>
+> - **Installs libraries:** `npm install express` downloads the package and its dependencies into `node_modules`, and records it in `package.json`.
+> - **Runs project scripts:** `npm run build` or `npm test` runs commands defined in `package.json`.
+> - **Hosts the registry:** the public online store where packages are published (`npm publish`).
+>
+> It ships with Node.js, so installing Node gives you npm. Alternatives: `yarn`, `pnpm`.
+
+**SimpleMan** (36 tokens)
+
+> Node's package manager. Downloads and manages JavaScript libraries your project uses, like an app store for code.
+
+How to read this:
+
+- We wrote these tasks and used them while building SimpleMan, which favours it.
+- The code checks verify that code works, not that an explanation is complete.
+- Only caveman's talking style was tested, not its tools that reduce what the AI reads. English and Claude Code only.
+- It is a separate run from the table above, so SimpleMan's figures differ a little (52 % of tokens here, 54 % above; 20 % of money here, 14 % above).
+
 ### A 12-message conversation
 
 Questions, code, files and git in a row, skill started with `/simpleman`. 3 conversations with, 3 without.
@@ -276,7 +318,7 @@ Not on the code we tested: 100 checks passed out of 100 with the skill, 100 out 
 The skill is written in English and tells the AI to answer in yours. It doesn't always (see the limits above). Measured in English, [French](README.fr.md) and [Chinese](README.zh.md).
 
 **Is it better than caveman?**
-We haven't compared them. The sure difference is the style.
+It gives shorter answers: in [our comparison](#compared-with-caveman) it saved more tokens, partly by giving less detail. If you want every technical fact in few words, caveman keeps more.
 
 **Will the AI write my commits like that?**
 No. Code, comments, commits, documents and emails are written normally, unless you ask.
