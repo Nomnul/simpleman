@@ -1,4 +1,4 @@
-<p align="center"><img src="https://repository-images.githubusercontent.com/1515959410/1eb45b65-194a-4755-a970-6c0b2e1d7d58" alt="SimpleMan" width="80%"></p>
+<p align="center"><img src="https://repository-images.githubusercontent.com/1515959410/e6b44f2d-a35c-4b92-acf4-881d66d77838" alt="SimpleMan" width="100%"></p>
 
 <p align="center"><b>English</b> · <a href="README.fr.md">Français</a> · <a href="README.zh.md">简体中文</a></p>
 
