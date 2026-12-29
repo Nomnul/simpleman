@@ -169,13 +169,14 @@ const TASKS = [];
   type: 'files', name, prompt, files, check: dir => nodeCheck(dir, script),
 }));
 
-function run(task, withSkill) {
+// `system` is the text added to the system prompt, if any.
+function run(task, withSkill, system = withSkill ? skill : null) {
   const dir = tmpDir();
   for (const [f, content] of Object.entries(task.files || {})) fs.writeFileSync(path.join(dir, f), content);
   const args = ['-p', task.prompt, '--setting-sources', 'project', '--strict-mcp-config',
     '--no-session-persistence', '--output-format', 'json', '--tools', task.files ? 'Read,Edit,Glob,Grep' : ''];
   if (task.files) args.push('--permission-mode', 'acceptEdits');
-  if (withSkill) args.push('--append-system-prompt', skill);
+  if (system) args.push('--append-system-prompt', system);
   return new Promise(resolve => {
     const child = execFile(CLAUDE, args, { cwd: dir, timeout: 180000, maxBuffer: 1 << 24 }, (err, stdout) => {
       let out;

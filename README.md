@@ -307,6 +307,7 @@ node bench/french.js 2    # the same 65 in French
 node bench/chinese.js 2   # and in Chinese
 node bench/session.js 3   # the long conversation
 node bench/codex.js 2     # with Codex
+node bench/compare.js 2   # against caveman (downloads its skill)
 ```
 
 ## FAQ

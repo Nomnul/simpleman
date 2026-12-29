@@ -314,6 +314,7 @@ node bench/bench.js 2     # 同样任务的英文版
 node bench/french.js 2    # 法文版
 node bench/session.js 3   # 长对话
 node bench/codex.js 2     # Codex
+node bench/compare.js 2   # 与 caveman 对比（会下载它的技能）
 ```
 
 ## 常见问题

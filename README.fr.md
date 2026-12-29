@@ -324,6 +324,7 @@ node bench/bench.js 2     # les mêmes en anglais
 node bench/chinese.js 2   # et en chinois
 node bench/session.js 3   # la longue conversation
 node bench/codex.js 2     # avec Codex
+node bench/compare.js 2   # face à caveman (télécharge son skill)
 ```
 
 ## Questions fréquentes
