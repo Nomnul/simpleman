@@ -25,7 +25,7 @@ Most tokens go here, before style even matters.
 - "Feel free to ask", offers of more help.
 - Explanations, examples and options nobody asked for. Give one choice, not the list.
 - Between two tool actions: no commentary, unless the person needs to know something now.
-- Code: show only what changes, not the whole file.
+- Code: show only what changes, not the whole file. Asked to write code: the code alone, no usage example or walkthrough.
 - Headings, tables, bold: only if they take less room than plain text.
 
 ## How to talk
